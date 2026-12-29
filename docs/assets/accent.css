@@ -1,1 +1,9 @@
 :root{--tool:#be185d}
+
+/* Keep the sticky top bar inside a phone. The brand carries a long tool name;
+   let it shrink and ellipsis rather than push the Theme button off the right
+   edge, and drop the "All tools" link on a narrow screen (the footer keeps
+   one). This lives here, not in the locked shared stylesheet, and the docs page
+   has no app.css to carry it. */
+.brand{min-width:0;flex:0 1 auto;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+@media (max-width:560px){.topbar a.home{display:none}}
