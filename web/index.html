@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'; connect-src 'self'">
+<meta name="robots" content="noindex, nofollow">
+<title>Festival-Aware Rate Suggester · Open MSME</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/theme-init.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> Festival-Aware Rate Suggester <span class="tag">Open MSME</span></span>
+    <span class="sp"></span>
+    <span class="tag" id="data-file" title="Where your calendar is stored"></span>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">Homestays &amp; small hotels · India and the Philippines</p>
+    <h1>Stop charging your flat rate on the three nights of the year the town is full</h1>
+    <p class="lede">Keep your region's festivals, fiestas, melas and public holidays in one calendar. For any range of nights the tool overlays them — and the long weekends they make — on your base rate and suggests a date-specific rate and minimum stay. Every figure is a suggestion for you to judge; nothing is sent anywhere.</p>
+    <div class="who">
+      <span class="pill">Festival &amp; pilgrimage-town homestays, guesthouses, small hotels</span>
+      <span class="pill">Your calendar, your numbers</span>
+      <span class="pill">Runs on your machine</span>
+    </div>
+  </section>
+
+  <nav class="tabs seg" aria-label="Sections">
+    <button type="button" data-tab="suggest" aria-pressed="true">Suggest rates</button>
+    <button type="button" data-tab="calendar" aria-pressed="false">Festival calendar</button>
+    <button type="button" data-tab="settings" aria-pressed="false">Base rate &amp; rules</button>
+    <button type="button" data-tab="data" aria-pressed="false">Data &amp; export</button>
+  </nav>
+
+  <p class="flash" id="flash" role="status" aria-live="polite" hidden></p>
+
+  <!-- ───────── suggest rates ───────── -->
+  <section class="card panel" id="panel-suggest">
+    <h2>Suggested rates for a range of nights</h2>
+    <div class="row3">
+      <div class="field">
+        <label for="s-from">First night</label>
+        <div class="inp"><input type="date" id="s-from"></div>
+      </div>
+      <div class="field">
+        <label for="s-to">Last night <span class="hint">leave blank for a month ahead</span></label>
+        <div class="inp"><input type="date" id="s-to"></div>
+      </div>
+      <div class="field">
+        <label for="s-days">or, nights ahead</label>
+        <div class="inp has-suf"><input type="number" id="s-days" min="1" max="400" step="1" placeholder="30"><span class="suf">nights</span></div>
+      </div>
+    </div>
+    <div class="btnrow">
+      <button class="btn primary" type="button" id="s-run">Suggest rates</button>
+      <a class="btn ghost" id="s-export" href="api/plan.csv">Download the suggestions</a>
+      <button class="btn ghost" type="button" id="s-print">Print</button>
+    </div>
+    <div id="suggest-head"></div>
+    <div id="suggest-body"></div>
+    <p class="note">The suggested rate is a published nightly rate before any statutory discount. In the Philippines a senior citizen (RA 9994) or person with disability is entitled to a 20% discount plus VAT exemption on the room, worked out on whatever rate you publish — this tool does not apply it; the <strong>Senior/PWD Discount Compliance Till</strong> (Open MSME MSME-047) does. The uplifts, minimum stays and rounding here are your own numbers, not anyone's rule.</p>
+  </section>
+
+  <!-- ───────── festival calendar ───────── -->
+  <section class="card panel" id="panel-calendar" hidden>
+    <h2>Your festival and holiday calendar</h2>
+    <p class="hint">This tool ships with no dates in it. Fiestas, melas and most public holidays move every year and both countries announce their holiday lists afresh — a date built into the tool would be wrong for some year and price you for the wrong day. Type in the ones for your own town, from your own sources.</p>
+    <div id="lookalike-warn"></div>
+    <div id="events-body"></div>
+
+    <h3 class="sub" id="event-form-title">Add an event</h3>
+    <form id="event-form" autocomplete="off">
+      <input type="hidden" id="e-id">
+      <div class="row2">
+        <div class="field">
+          <label for="e-name">Name</label>
+          <div class="inp"><input type="text" id="e-name" required placeholder="Sinulog Festival"></div>
+        </div>
+        <div class="field">
+          <label for="e-region">Place or note <span class="hint">optional</span></label>
+          <div class="inp"><input type="text" id="e-region" placeholder="Cebu City"></div>
+        </div>
+      </div>
+      <div class="row3">
+        <div class="field">
+          <label for="e-kind">Kind</label>
+          <select id="e-kind">
+            <option value="festival">Festival / fiesta / mela (busy day)</option>
+            <option value="holiday">Public holiday (a day off — counts towards long weekends)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="e-start">First day</label>
+          <div class="inp"><input type="date" id="e-start" required></div>
+        </div>
+        <div class="field">
+          <label for="e-end">Last day <span class="hint">same as first for one day</span></label>
+          <div class="inp"><input type="date" id="e-end" required></div>
+        </div>
+      </div>
+      <div class="row3">
+        <div class="field">
+          <label for="e-uplift">Suggested uplift</label>
+          <div class="inp has-suf"><input type="number" id="e-uplift" min="0" max="500" step="1" placeholder="40"><span class="suf">%</span></div>
+        </div>
+        <div class="field">
+          <label for="e-minstay">Suggested minimum stay</label>
+          <div class="inp has-suf"><input type="number" id="e-minstay" min="0" max="365" step="1" placeholder="2"><span class="suf">nights</span></div>
+        </div>
+        <div class="field">
+          <label for="e-note">Note <span class="hint">optional</span></label>
+          <div class="inp"><input type="text" id="e-note"></div>
+        </div>
+      </div>
+      <div class="btnrow">
+        <button class="btn primary" type="submit">Save event</button>
+        <button class="btn ghost" type="button" id="e-cancel">Clear the form</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- ───────── settings ───────── -->
+  <section class="card panel" id="panel-settings" hidden>
+    <h2>Your base rate and your pricing rules</h2>
+    <p class="hint">Every number here is yours. None of it is a statutory figure.</p>
+    <div class="row2">
+      <div class="field">
+        <label for="st-property">Property name <span class="hint">optional</span></label>
+        <div class="inp"><input type="text" id="st-property" placeholder="Hilltop Homestay"></div>
+      </div>
+      <div class="field">
+        <label for="st-currency">Currency label <span class="hint">shown beside every amount</span></label>
+        <div class="inp"><input type="text" id="st-currency" maxlength="8" placeholder="PHP"></div>
+      </div>
+    </div>
+    <div class="row2">
+      <div class="field">
+        <label for="st-base">Base nightly rate <span class="hint">your ordinary year-round rate</span></label>
+        <div class="inp"><input type="text" id="st-base" inputmode="decimal" placeholder="2000"></div>
+      </div>
+      <div class="field">
+        <label for="st-round">Round suggestions to the nearest <span class="hint">0 for exact</span></label>
+        <div class="inp"><input type="text" id="st-round" inputmode="decimal" placeholder="100"></div>
+      </div>
+    </div>
+
+    <h3 class="sub">Which days are your weekend</h3>
+    <p class="hint">Used to find long weekends. Most of India and the Philippines treat Saturday and Sunday as the weekend; change it if yours differs.</p>
+    <div class="toggles" id="weekend-days"></div>
+
+    <div class="row3">
+      <div class="field">
+        <label for="st-wkuplift">Weekend uplift</label>
+        <div class="inp has-suf"><input type="number" id="st-wkuplift" min="0" max="500" step="1"><span class="suf">%</span></div>
+      </div>
+      <div class="field">
+        <label for="st-lwuplift">Long-weekend uplift</label>
+        <div class="inp has-suf"><input type="number" id="st-lwuplift" min="0" max="500" step="1"><span class="suf">%</span></div>
+      </div>
+      <div class="field">
+        <label for="st-lwdays">A long weekend is</label>
+        <div class="inp has-suf"><input type="number" id="st-lwdays" min="2" max="14" step="1"><span class="suf">+ days off</span></div>
+      </div>
+    </div>
+    <div class="field">
+      <label for="st-minstay">Default minimum stay <span class="hint">nights, when nothing special applies</span></label>
+      <div class="inp has-suf"><input type="number" id="st-minstay" min="1" max="365" step="1"><span class="suf">nights</span></div>
+    </div>
+    <div class="btnrow">
+      <button class="btn primary" type="button" id="settings-save">Save settings</button>
+      <button class="btn ghost" type="button" id="settings-reset">Back to defaults</button>
+    </div>
+  </section>
+
+  <!-- ───────── data ───────── -->
+  <section class="card panel" id="panel-data" hidden>
+    <h2>Data and export</h2>
+
+    <h3 class="sub">Your calendar as a spreadsheet</h3>
+    <p class="hint">One CSV holds every event. Open it in any spreadsheet, edit it, and bring it back. A row that will not read is skipped with a note, never silently dropped.</p>
+    <div class="btnrow">
+      <a class="btn ghost" id="export-calendar" href="api/calendar.csv" download="festival-calendar.csv">Download the calendar</a>
+    </div>
+    <div class="field">
+      <label for="import-file">Import a calendar CSV</label>
+      <input type="file" id="import-file" accept=".csv,text/csv">
+    </div>
+    <div class="field">
+      <label for="import-mode">How to import</label>
+      <select id="import-mode">
+        <option value="merge">Add these to what is already here</option>
+        <option value="replace">Replace every event</option>
+      </select>
+    </div>
+    <div class="btnrow">
+      <button class="btn primary" type="button" id="import-run">Import</button>
+    </div>
+    <div id="import-report"></div>
+
+    <h3 class="sub">Where your data lives</h3>
+    <p class="hint">Everything is in one JSON file on this machine. Back it up by copying that file. Nothing is uploaded and this tool makes no outbound network request of any kind.</p>
+    <pre tabindex="0" id="data-file-full"></pre>
+
+    <h3 class="sub">Other Open MSME tools for small properties</h3>
+    <p class="hint">Plain text, to copy into your own browser. This tool never contacts any of them.</p>
+    <pre tabindex="0">Senior/PWD Discount Compliance Till (PH statutory room discount)
+  https://sreenivas-sadhu-prabhakara.github.io/senior-pwd-discount-compliance-till/
+Hotel Room GST Rate &amp; Tax-Invoice Helper (India)
+  https://sreenivas-sadhu-prabhakara.github.io/hotel-room-gst-rate-tax-invoice/
+OTA True-Net &amp; Direct-Price Calculator
+  https://sreenivas-sadhu-prabhakara.github.io/ota-true-net-direct-price-calculator/
+No-Show Deposit &amp; Policy Collector
+  https://sreenivas-sadhu-prabhakara.github.io/no-show-deposit-policy-collector/
+All Open MSME tools
+  https://sreenivas-sadhu-prabhakara.github.io/openmsme/</pre>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Open MSME · free tools for small businesses · MIT licensed</span>
+    <span>No network access. No accounts. Your calendar stays on this machine.</span>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

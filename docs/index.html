@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
+<title>Festival-Aware Rate Suggester · Open MSME</title>
+<meta name="description" content="A free, single-binary tool for homestays and small hotels in India and the Philippines: it overlays your own festival, fiesta, mela and public-holiday calendar — and the long weekends they make — on your base nightly rate and suggests a date-specific rate and minimum stay. Your calendar and numbers, offline.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/theme-init.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> Festival-Aware Rate Suggester <span class="tag">Open MSME</span></span>
+    <span class="sp"></span>
+    <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">Homestays &amp; small hotels · India and the Philippines</p>
+    <h1>Festival-Aware Rate Suggester</h1>
+    <p class="lede">A small property in a festival or pilgrimage town keeps one flat rate all year. On the three nights the town fills — the fiesta, the mela, the long weekend — it under-prices, because nobody is tracking those dates centrally. This keeps your region's events in one calendar and, for any stretch of nights, overlays them on your base rate to suggest a date-specific rate and minimum stay.</p>
+    <div class="who">
+      <span class="pill">Homestays, guesthouses, small hotels</span>
+      <span class="pill">Your calendar, your numbers</span>
+      <span class="pill">One binary, runs on your own machine</span>
+    </div>
+  </section>
+
+  <div class="prose">
+
+    <h2>What it does</h2>
+    <p>You keep a calendar of the demand events for your own town — festivals, fiestas, melas, and public holidays — each with the dates it runs, a suggested percentage to lift your rate by, and a suggested minimum stay. You set a base nightly rate and a few rules of your own. Then, for any range of nights, the tool works out for each night:</p>
+    <ul>
+      <li>a <strong>suggested rate</strong>: your base rate lifted by the strongest applicable uplift, rounded the way you choose;</li>
+      <li>a <strong>suggested minimum stay</strong>; and</li>
+      <li>the <strong>reasons</strong> — which events, weekend or long weekend applied.</li>
+    </ul>
+
+    <p><strong>It never stacks uplifts.</strong> When a fiesta falls on a long weekend, two reasons apply to that night. The suggestion takes the single strongest, not the sum — a 50% fiesta on a 20% long weekend suggests +50%, not +70% — and lists both so you can see why.</p>
+
+    <p><strong>It finds long weekends.</strong> A public holiday that bridges into your weekend makes a run of days off. The tool finds runs of three or more (you set the threshold) and suggests a minimum stay the length of the run. Only public holidays count towards a long weekend — a festival is a busy working day, not a day off.</p>
+
+    <p><strong>It is honest about an empty answer.</strong> "No event covers these nights" and "your calendar is empty" are different answers, and the tool says which. An empty calendar never reads as a quiet all-clear.</p>
+
+    <h2>A worked example</h2>
+    <p class="note">The property, the rate and the festival dates below are made up, to show the shape of the output. They are not real festival dates — your own calendar is yours to fill.</p>
+    <p>Say a guesthouse sets a base rate of <code>PHP 2,000.00</code>, rounds suggestions to the nearest <code>PHP 100.00</code>, and puts two events in its calendar:</p>
+    <ul>
+      <li><strong>A town fiesta</strong>, 15–17 January, +50%, minimum 2 nights.</li>
+      <li><strong>New Year's Day</strong>, 1 January, a public holiday.</li>
+    </ul>
+    <p>Asked for 1–17 January, the tool suggests:</p>
+    <ul>
+      <li><strong>1–3 January</strong> (a Friday holiday running into Saturday and Sunday): a 3-day long weekend. At a 20% long-weekend uplift, <code>PHP 2,000.00 → PHP 2,400.00</code>, and a suggested minimum stay of 3 nights.</li>
+      <li><strong>15, 16, 17 January</strong> (the fiesta): <code>PHP 2,000.00 → PHP 3,000.00</code> (+50%), minimum 2 nights. The 17th is inside the window too — the last day of an event is not dropped.</li>
+      <li><strong>Every other night</strong>: the base rate, plainly marked as base.</li>
+    </ul>
+    <p>Check the fiesta arithmetic by hand: <code>2000 × 1.50 = 3000</code>. The long weekend: <code>2000 × 1.20 = 2400</code>. If you had set the rounding step larger than the uplift — say rounding to the nearest 500 on a 1% uplift — the tool flags that night: the rounded figure lands back on the base, and it tells you the rounding, not the demand, is why.</p>
+
+    <h2>Who it's for</h2>
+    <p>Homestays, guesthouses and small hotels in <strong>India</strong> and the <strong>Philippines</strong>, especially in festival and pilgrimage destinations, where the person setting the rate is also the person at the desk. It suits a property small enough to price by hand but busy enough that a few peak nights a year are the difference the season turns on.</p>
+
+    <h2>The rules it implements</h2>
+    <p>The pricing rules — the uplifts, the minimum stays, the rounding, the long-weekend threshold — are <strong>yours</strong>. The tool holds no statutory rate and invents no festival date. The one law it names is a scope boundary, not a calculation:</p>
+    <table class="assumptions">
+      <thead><tr><th>What</th><th>Rule / source</th><th>In this tool</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>Senior-citizen room discount (Philippines)</td>
+          <td>Republic Act No. 9994 (Expanded Senior Citizens Act of 2010): 20% discount and VAT exemption on hotel and restaurant services for senior citizens.</td>
+          <td>Out of scope. The suggested rate is a published rate <em>before</em> this statutory discount, which is worked out on whatever rate you publish. The <a href="https://sreenivas-sadhu-prabhakara.github.io/senior-pwd-discount-compliance-till/">Senior/PWD Discount Compliance Till</a> (Open MSME) handles it.</td>
+        </tr>
+        <tr>
+          <td>Stacking a promotional rate with the senior discount</td>
+          <td><em>Ong v. Alcazaren</em>, G.R. No. E-00464, Supreme Court En Banc, 14 October 2026: a hotel that already gave a 20% negotiated/promotional rate need not give another 20% senior discount on top; the guest gets whichever is higher, not both.</td>
+          <td>Noted so you do not mistake a festival uplift for something that affects the senior discount. A festival uplift raises the published rate; it is not a promotional discount. This tool does not compute either discount.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="note">The ruling above is reported from the Supreme Court's press briefer of October 2026 (via <a href="https://www.aureadalaw.com/post/sc-clarifies-senior-citizen-discounts-promotional-discounts-cannot-be-stacked-with-the-20-statutor">aureadalaw.com</a>, read 29 December 2026); the full decision was not yet released, so treat the holding as indicative. Verify against the released decision before relying on it.</p>
+
+    <h2>Install and run</h2>
+    <p>One binary, Go standard library only, nothing to install beyond Go itself.</p>
+    <pre tabindex="0">git clone https://github.com/sreenivas-sadhu-prabhakara/festival-aware-rate-suggester
+cd festival-aware-rate-suggester
+go run . -addr 127.0.0.1:8080 -data ./festival-aware-rate-suggester-data.json</pre>
+    <p>Open <code>http://127.0.0.1:8080</code>. Your calendar is one JSON file at the <code>-data</code> path; back it up by copying that file. Nothing is uploaded and the tool makes no outbound network request of any kind.</p>
+
+    <h2>Scope and accuracy — what it does not do</h2>
+    <ul>
+      <li><strong>It ships no festival dates.</strong> Fiestas, melas and most public holidays move every year, and both countries announce their holiday lists afresh. A date built in would be wrong for some year. The calendar is yours to fill from your own sources.</li>
+      <li><strong>It is a suggestion, not a price.</strong> Every figure is advice for you to judge against your own occupancy, your competitors and your costs. It does not set, publish or push a rate anywhere.</li>
+      <li><strong>It applies no statutory discount or tax.</strong> The senior-citizen and PWD discounts, VAT, GST and local taxes are all outside it. See the table above and the sibling tools.</li>
+      <li><strong>It does not sync between devices.</strong> The calendar lives in one file on one machine. Copy the file, or export the CSV, to move it.</li>
+      <li><strong>It does not connect to any booking site or channel manager.</strong> It reads nothing and sends nothing.</li>
+    </ul>
+
+    <p class="note">Part of <a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">Open MSME</a> — free, open-source tools for micro and small businesses in India and the Philippines. MIT licensed.</p>
+
+  </div>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Open MSME · free tools for small businesses · MIT licensed</span>
+    <span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+</body>
+</html>

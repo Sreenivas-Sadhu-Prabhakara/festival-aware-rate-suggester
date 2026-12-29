@@ -1,0 +1,101 @@
+/* Festival-Aware Rate Suggester — the few components the shared kit does not
+   carry: the per-night rate rows, the event cards and the plan header. Built
+   from the kit's own tokens so light and dark both work, and laid out phone
+   first: a night stacks its labels at 390px and widens into a row on a desktop,
+   so no figure is ever cut mid-digit in a scrolling box. */
+
+.tabs { margin: 18px 0; }
+.panel { margin-bottom: 22px; }
+.panel h3.sub { margin: 26px 0 6px; font-size: .98rem; }
+.panel > p.hint, .panel p.hint { font-size: .85rem; color: var(--ink-3); max-width: 72ch; margin: 0 0 12px; }
+
+.flash { font-size: .88rem; border-radius: 8px; padding: 10px 14px; margin: 0 0 14px;
+  border: 1px solid var(--line); background: var(--surface-2); color: var(--ink-2); }
+.flash[data-level="bad"] { border-left: 3px solid var(--bad); color: var(--bad); }
+.flash[data-level="ok"] { border-left: 3px solid var(--ok); color: var(--ok); }
+
+.empty { font-size: .9rem; color: var(--ink-3); }
+
+.row3 { display: grid; grid-template-columns: 1fr; gap: 12px; }
+.toggles { display: grid; grid-template-columns: 1fr; gap: 8px; margin: 0 0 14px; }
+.toggles label { display: flex; gap: 9px; align-items: baseline; font-size: .87rem; color: var(--ink-2);
+  border: 1px solid var(--line); border-radius: 8px; padding: 9px 11px; background: var(--surface-2); cursor: pointer; }
+.toggles input { flex: none; }
+
+.basis { display: inline-block; font-family: var(--mono); font-size: .68rem; padding: 2px 7px;
+  border-radius: 5px; border: 1px solid var(--line-2); background: var(--surface-2); color: var(--ink-3); text-transform: uppercase; }
+.basis.statute { color: var(--tool-text); border-color: color-mix(in srgb, var(--tool) 35%, var(--line)); }
+.basis.convention { color: var(--warn); border-color: color-mix(in srgb, var(--warn) 35%, var(--line)); }
+
+/* plan header */
+.plan-head { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface-2);
+  padding: 15px 17px; margin: 16px 0 4px; border-top: 3px solid var(--tool); }
+.plan-head h3 { margin: 0 0 4px; font-size: 1rem; }
+.plan-head p { margin: 4px 0 0; font-size: .85rem; color: var(--ink-2); }
+.peak-sum { font-size: .9rem; color: var(--ink-2); margin: 10px 0 0; }
+
+/* per-night rows */
+.night { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface);
+  padding: 12px 14px; margin: 8px 0; display: grid; grid-template-columns: 1fr; gap: 6px 14px; }
+.night.up { border-left: 3px solid var(--tool); }
+.night .nd { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.night .nd .dow { font-family: var(--mono); font-size: .72rem; color: var(--ink-3); text-transform: uppercase; }
+.night .nd .dt { font-weight: 700; font-variant-numeric: tabular-nums; }
+.night .nd .wk { font-size: .68rem; color: var(--ink-3); border: 1px solid var(--line-2); border-radius: 5px; padding: 1px 6px; }
+.night .nr { display: flex; align-items: baseline; gap: 9px; flex-wrap: wrap; font-variant-numeric: tabular-nums; }
+.night .nr .was { color: var(--ink-3); text-decoration: line-through; font-size: .86rem; }
+.night .nr .now { font-weight: 800; font-size: 1.05rem; letter-spacing: -.01em; }
+.night.up .nr .now { color: var(--tool-text); }
+.night .nr .up-pill { font-family: var(--mono); font-size: .72rem; font-weight: 700; color: #fff;
+  background: var(--tool); border-radius: 6px; padding: 2px 7px; }
+.night .nr .lbl, .night .ns .lbl { font-size: .72rem; color: var(--ink-3); text-transform: uppercase; letter-spacing: .04em; }
+.night .ns { display: flex; align-items: baseline; gap: 8px; font-size: .88rem; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.night .nflag { font-size: .82rem; color: var(--warn); border-left: 3px solid var(--warn); padding-left: 10px; }
+.night .reasons2 { display: flex; gap: 6px; flex-wrap: wrap; }
+.night .reasons2 .rchip { font-family: var(--mono); font-size: .7rem; padding: 2px 8px; border-radius: 6px;
+  border: 1px solid var(--line-2); background: var(--surface-2); color: var(--ink-2); }
+.night .reasons2 .rchip.event { border-color: color-mix(in srgb, var(--tool) 35%, var(--line)); color: var(--tool-text); }
+.night .reasons2 .rchip.long-weekend { border-color: color-mix(in srgb, var(--warn) 35%, var(--line)); color: var(--warn); }
+
+/* event cards */
+.evt { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface);
+  padding: 12px 14px; margin: 8px 0; border-left: 3px solid var(--line-2); }
+.evt.festival { border-left-color: var(--tool); }
+.evt.holiday { border-left-color: var(--warn); }
+.evt .evt-top { display: flex; align-items: baseline; gap: 9px; flex-wrap: wrap; }
+.evt .evt-name { font-weight: 700; }
+.evt .evt-dates { font-family: var(--mono); font-size: .78rem; color: var(--ink-3); }
+.evt .evt-meta { display: flex; gap: 12px; flex-wrap: wrap; margin: 6px 0 0; font-size: .83rem; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.evt .evt-note { color: var(--ink-3); }
+.evt .evt-acts { margin: 10px 0 0; display: flex; gap: 8px; }
+.evt .evt-acts button { font: inherit; font-size: .78rem; cursor: pointer; padding: 5px 11px; border-radius: 7px;
+  border: 1px solid var(--line-2); background: var(--surface); color: var(--ink-2); }
+.evt .evt-acts button:hover { color: var(--ink); border-color: var(--ink-3); }
+.evt .evt-acts button.danger:hover { color: var(--bad); border-color: var(--bad); }
+
+.warn-list { margin: 10px 0 0; padding-left: 20px; }
+.warn-list li { font-size: .83rem; color: var(--warn); margin: 3px 0; }
+
+#data-file { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 28ch; }
+#data-file-full { overflow-wrap: anywhere; white-space: pre-wrap; }
+
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+
+@media (min-width: 640px) {
+  .row3 { grid-template-columns: repeat(3, 1fr); }
+  .toggles { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+  .night { grid-template-columns: minmax(150px, 1fr) minmax(190px, 1.2fr) auto; align-items: center; }
+  .night .nflag, .night .reasons2 { grid-column: 1 / -1; }
+}
+
+@media (max-width: 639px) {
+  #data-file { display: none; }
+  .brand .tag { display: none; }
+}
+
+@media print {
+  .tabs, .flash, .btnrow, .hero .lede, .hero .who { display: none; }
+  .panel { border: none; padding: 0; margin: 0; }
+  .night, .evt { break-inside: avoid; }
+  .panel p.hint { display: none; }
+}

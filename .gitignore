@@ -1,0 +1,19 @@
+# the built binary
+/festival-aware-rate-suggester
+/festival-aware-rate-suggester.exe
+
+# the owner's calendar — never commit it
+*-data.json
+*-data.json.tmp-*
+suggestions.csv
+festival-calendar.csv
+
+# scratch
+.tmp/
+
+# editor and OS litter
+.DS_Store
+*.swp
+*~
+.idea/
+.vscode/
